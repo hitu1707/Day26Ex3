@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24-10-2025</title>
+</head>
+
+<body>
+
+    <h1>code to validate a text box to accept only alphabets.</h1>
+    Name :<input type="text" id="name">
+    <button onclick="validate()">Submit</button>
+    <p id="result"></p>
+    <script>
+        function validate() {
+            const nameInput = document.getElementById('name').value;
+            const regex = /^[A-Za-z]+$/;
+            const result = document.getElementById('result');
+
+            if (regex.test(nameInput)) {
+                document.getElementById("result").innerHTML = "Valid name";
+            } else {
+                document.getElementById("result").innerHTML = "Invalid name. Please enter only alphabets.";
+            }
+        }
+    </script>
+
+    <h1>form with a input box that accepts only numbers </h1>
+    Number : <input type="text" id="number">
+    <button onclick="validateNumber()">Submit</button>
+    <p id="numberResult"></p>
+    <script>
+        function validateNumber() {
+            const numberInput = document.getElementById('number').value;
+            const regex = /^[0-9]+$/;
+            const numberResult = document.getElementById('numberResult');
+
+            if (regex.test(numberInput)) {
+                document.getElementById("numberResult").innerHTML = "Valid number";
+            } else {
+                document.getElementById("numberResult").innerHTML = "Invalid number. Please enter only digits.";
+            }
+        }
+    </script>
+
+    <h1>Validate a check box to ensure at least one option is selected</h1>
+    <form id="checkboxForm">
+        <input type="checkbox" name="option" value="Option 1"> Option 1<br>
+        <input type="checkbox" name="option" value="Option 2"> Option 2<br>
+        <input type="checkbox" name="option" value="Option 3"> Option 3<br>
+        <button type="button" onclick="validateCheckbox()">Submit</button>
+    </form>
+    <p id="checkboxResult"></p>
+    <script>
+        function validateCheckbox() {
+            const checkboxes = document.getElementsByName('option');
+            let isChecked = false;
+            for (let i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].checked) {
+                    isChecked = true;
+                    break;
+                }
+            }
+            const checkboxResult = document.getElementById('checkboxResult');
+            if (isChecked) {
+                document.getElementById("checkboxResult").innerHTML = "At least one option selected";
+            } else {
+                document.getElementById("checkboxResult").innerHTML = "Please select at least one option.";
+            }
+        }
+    </script>
+
+    <h1>text box that accepts only email addresses</h1>
+    Email : <input type="text" id="Email">
+    <button onclick="validateEmail()">Submit</button>
+    <p id="emailResult"></p>
+    <script>
+        function validateEmail() {
+            var emailIn = document.getElementById("Email").value;
+            var regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (regex.test(emailIn)) {
+                document.getElementById("emailResult").innerHTML = "Valid Email Addresses";
+            }
+            else {
+                document.getElementById("emailResult").innerHTML = "Invalid Email Addresses";
+            }
+        }
+    </script>
+
+    <h1>code to validate a password field to ensure it meets certain criteria (e.g. length, special characters, etc.)
+    </h1>
+    Password : <input type="password" id="password">
+    <button onclick="validatePassword()">Submit</button>
+    <p id="passwordResult"></p>
+    <script>
+        function validatePassword() {
+            var passwordInput = document.getElementById('password').value;
+            var regex = /(?=^.{9,}$)((?=.*\d)|(?=.*\W+))(?![.\n])(?=.*[A-Z])(?=.*[a-z]).*$/;
+
+            if (regex.test(passwordInput)) {
+                document.getElementById("passwordResult").innerHTML = "Valid password";
+            } else {
+                document.getElementById("passwordResult").innerHTML = "Invalid password. Password must be at least 8 characters long and include uppercase letters, lowercase letters, numbers, and special characters.";
+            }
+        }
+    </script>
+
+    <h1>form with a input box that accepts only dates in a specific format (e.g. dd/mm/yyyy)</h1>
+    Date : <input type="text" id="Date" placeholder="dd/mm/yyyy">
+    <button onclick="validateDate()">Submit</button>
+    <p id="dateResult"></p>
+    <script>
+        function validateDate() {
+            var dateInput = document.getElementById('Date').value;
+            var regex = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/(19|20)\d\d$/;
+
+            if (regex.test(dateInput)) {
+                document.getElementById("dateResult").innerHTML = "Valid date";
+            } else {
+                document.getElementById("dateResult").innerHTML = "Invalid date. Please enter the date in dd/mm/yyyy format.";
+            }
+        }
+    </script>
+
+    <h1>validate a radio button group to ensure one option is selected</h1>
+    Gender:<form id="radioForm">
+        <input type="radio" name="gender" value="Choice 1">Male <br>
+        <input type="radio" name="gender" value="Choice 2">Female<br>
+        <input type="radio" name="gender" value="Choice 3">Other<br>
+        <button type="button" onclick="validateRadio()">Submit</button>
+    </form>
+    <p id="radioResult"></p>
+    <script>
+        function validateRadio() {
+            var radios = document.querySelector('input[name="gender"]:checked');
+            var isSelected = radios !== null;
+
+            if (isSelected) {
+                document.getElementById("radioResult").innerHTML = "An option is selected";
+            } else {
+                document.getElementById("radioResult").innerHTML = "Please select an option.";
+            }
+        }
+    </script>
+
+    <h1>text box that accepts only phone numbers</h1>
+    Phone Number : <input type="text" id="phone">
+    <button onclick="validatePhone()">Submit</button>
+    <p id="phoneResult"></p>
+    <script>
+        function validatePhone() {
+            var phoneInput = document.getElementById('phone').value;
+            var regex = /^[0-9]{10}$/;
+
+            if (regex.test(phoneInput)) {
+                document.getElementById("phoneResult").innerHTML = "Valid phone number";
+            } else {
+                document.getElementById("phoneResult").innerHTML = "Invalid phone number. Please enter a 10-digit phone number.";
+            }
+        }   
+    </script>
+
+    <h1> drop-down list to ensure an option is selected</h1>
+    <select id="dropdown">
+        <option value="">Select an option</option>
+        <option value="India">India</option>
+        <option value="USA">USA</option>
+        <option value="CANADA">CANADA</option>
+    </select>
+    <button onclick="validateDropdown()">Submit</button>
+    <p id="dropdownResult"></p>
+    <script>
+        function validateDropdown() {
+            var dropdown = document.getElementById('dropdown');
+            var selectedValue = /^.+$/;
+
+            if (selectedValue.test(dropdown.value)) {
+                document.getElementById("dropdownResult").innerHTML = "An option is selected";
+                return false;
+            } else {
+                document.getElementById("dropdownResult").innerHTML = "Please select an option.";
+                return false;
+            }
+        }
+    </script>
+
+    <h1>input box that accepts only URLs</h1>
+    URL : <input type="text" id="url">
+    <button onclick="validateURL()">Submit</button>
+    <p id="urlResult"></p>
+    <script>
+        function validateURL() {
+            var urlInput = document.getElementById('url').value;
+            var regex = /^(https?:\/\/(?:www\.)?|www\.)[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+(?:\/[^\s]*)?$/;
+
+            if (regex.test(urlInput)) {
+                document.getElementById("urlResult").innerHTML = "Valid URL";
+            } else {
+                document.getElementById("urlResult").innerHTML = "Invalid URL. Please enter a valid URL.";
+            }
+        }
+    </script>
+
+
+</body>
+</html>
